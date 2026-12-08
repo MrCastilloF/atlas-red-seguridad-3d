@@ -6,7 +6,7 @@ Mapa de una topología de red y ciberseguridad Fortinet en **dos vistas**: el ma
 
 - **4 zonas, 13 nodos, 13 enlaces** y las **16 líneas del BOM**.
 - Botón **🧊 Vista 3D** en la cabecera y en la portada.
-- En 3D: arrastra el fondo para orbitar, rueda para acercar, arrastra un nodo para moverlo y haz clic para ver su ficha.
+- En 3D: mueve el cursor para inclinar la vista, ajusta el zoom y haz clic en un equipo para ver su ficha.
 
 ![Vista 3D](assets/vista-3d.png)
 
@@ -15,20 +15,19 @@ Mapa de una topología de red y ciberseguridad Fortinet en **dos vistas**: el ma
 | Vista | Qué hace |
 |---|---|
 | **Mapa** | Topología plana con zonas, enlaces animados, filtros por capa, panel de detalle por equipo, leyenda y riesgo por nodo |
-| **3D** | La misma topología en perspectiva: nodos con volumen, zonas en el suelo, tráfico animado, órbita, zoom, arrastre de nodos y ficha al hacer clic |
+| **3D** | El mismo mapa, sin cambiar ninguna caja ni ningún nombre, con una profundidad leve: capas separadas (zonas, enlaces, equipos, títulos), sombra suave y una inclinación mínima que sigue al cursor |
 
-La escena 3D se dibuja con canvas y proyección propia: **sin Three.js, sin CDN y sin build**. Comparte los mismos datos que el mapa (`assets/data.js`), así que ambas vistas no se pueden desincronizar.
+La vista 3D no redibuja la topología: **clona el SVG real del mapa** y lo separa en cuatro capas con un parallax de pocos píxeles. Así las cajas, los textos y las posiciones son exactamente los mismos que en el mapa plano. Sin Three.js, sin CDN y sin build.
 
 ## Controles de la vista 3D
 
 | Acción | Cómo |
 |---|---|
-| Orbitar | Arrastrar el fondo |
-| Acercar / alejar | Rueda del ratón, botones − / + o pinza en móvil |
-| Mover un nodo | Arrastrar el nodo |
-| Ver el detalle | Clic en el nodo o en el enlace |
+| Inclinar la vista | Mover el cursor sobre la escena |
+| Acercar / alejar | Botones − / + |
+| Ver el detalle de un equipo | Clic en su tarjeta |
 | Volver al encuadre inicial | «Ajustar vista» |
-| Activar o pausar partículas | «Tráfico animado» |
+| Activar o quitar la profundidad | «Profundidad» |
 | Volver al mapa | «Vista 2D» o `Esc` |
 
 También se puede abrir directamente con `?3d=1`:
@@ -65,7 +64,7 @@ No hay precios, métricas de desempeño ni capacidades que las fuentes no traiga
 │  ├─ data.js            zonas, nodos, enlaces, riesgos, BOM y remediación
 │  ├─ app.js             mapa 2D, panel, filtros, tabla y tarjetas
 │  ├─ remediacion.js     modo «Resolver issues»
-│  └─ escena3d.js        escena 3D en canvas: cámara, proyección e interacción
+│  └─ escena3d.js        profundidad ligera: clona el mapa en capas con parallax
 ├─ README.md · LICENSE (MIT) · .gitignore · .nojekyll
 ```
 
@@ -99,7 +98,7 @@ gh repo create atlas-red-seguridad-3d --public --source=. --remote=origin --push
 ## Límites
 
 - Montaje ilustrativo sobre una topología de referencia; no es la red real de un cliente.
-- El arrastre de nodos es visual: no cambia el diseño ni los datos.
+- La vista 3D es un efecto de profundidad sobre el mismo dibujo: no añade, quita ni renombra equipos.
 - Sin backend, sin autenticación y sin conexión a equipos.
 
 ## Licencia

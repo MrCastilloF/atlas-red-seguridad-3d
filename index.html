@@ -269,7 +269,7 @@
       <span class="e3-badge">3D</span>
       <div class="e3-marca-texto">
         <b id="e3-titulo">Topología en 3D</b>
-        <small>Arrastra el fondo para orbitar · rueda para acercar · arrastra un nodo para moverlo · clic para ver el detalle</small>
+        <small>Mueve el cursor para inclinar la vista · clic en un equipo para ver su ficha</small>
       </div>
     </div>
     <div class="e3-controles">
@@ -282,14 +282,16 @@
         <span id="escena3d-zoom">100%</span>
         <button type="button" id="escena3d-mas" aria-label="Acercar">+</button>
       </div>
-      <button class="e3-boton" type="button" id="escena3d-trafico" aria-pressed="true">
-        <span class="e3-led" aria-hidden="true"></span> Tráfico animado
+      <button class="e3-boton" type="button" id="escena3d-profundidad" aria-pressed="true">
+        <span class="e3-led" aria-hidden="true"></span> Profundidad
       </button>
       <button class="e3-boton primario" type="button" id="escena3d-cerrar">Vista 2D</button>
     </div>
   </header>
   <div class="e3-cuerpo">
-    <canvas id="escena3d-lienzo" aria-label="Topología de red en tres dimensiones"></canvas>
+    <div class="e3-lienzo" id="escena3d-lienzo" aria-label="Topología de red con profundidad">
+      <div class="e3-escena" id="e3-escena"></div>
+    </div>
     <aside class="e3-panel" id="escena3d-panel" hidden></aside>
     <div class="e3-leyenda" id="escena3d-leyenda"></div>
   </div>

@@ -1005,7 +1005,51 @@ body.con-escena3d { overflow: hidden; }
 .e3-zoom span { min-width: 42px; text-align: center; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .e3-cuerpo { position: relative; flex: 1; min-height: 0; }
-#escena3d-lienzo { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.e3-lienzo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 1600px;
+  perspective-origin: 50% 45%;
+  background:
+    radial-gradient(70% 60% at 50% 40%, #ffffff 0%, #f2f6fb 60%, #e9eff7 100%);
+  cursor: crosshair;
+}
+
+.e3-escena {
+  position: relative;
+  width: min(92%, 1180px);
+  aspect-ratio: 1280 / 820;
+  transform-style: preserve-3d;
+  transition: transform .18s ease-out;
+  will-change: transform;
+}
+
+.e3-capa {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(var(--z, 0px));
+  transform-style: preserve-3d;
+}
+
+.e3-capa svg.capa-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* sombra suave: solo aporta profundidad, no cambia trazos ni textos */
+.e3-capa.capa-nodos svg.capa-svg .tarjeta {
+  filter: drop-shadow(0 6px 10px rgba(16, 33, 58, .10));
+}
+.e3-capa.capa-zonas svg.capa-svg rect.fondo {
+  filter: drop-shadow(0 2px 6px rgba(16, 33, 58, .06));
+}
+.e3-capa.capa-nodos svg.capa-svg .nodo:hover .tarjeta {
+  filter: drop-shadow(0 10px 16px rgba(16, 33, 58, .16));
+}
+
+/* sin profundidad: todas las capas vuelven al plano */
+.e3-escena.sin-profundidad .e3-capa { transform: translateZ(0); }
+.e3-escena.sin-profundidad { transform: none !important; }
 
 .e3-panel {
   position: absolute;
