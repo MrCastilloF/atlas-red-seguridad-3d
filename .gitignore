@@ -1,0 +1,16 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# Registros y temporales
+*.log
+tmp/
+_site/
+
+# Dependencias (el proyecto no las usa, pero evita subirlas si se añaden)
+node_modules/
